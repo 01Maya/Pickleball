@@ -1,0 +1,175 @@
+/* Base only. Each component owns its own styles. */
+:root {
+  --font-serif: var(--font-crimson), Georgia, serif;
+  --font-script: var(--font-pinyon), cursive;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --type-h1: clamp(2.75rem, 6vw, 3.85rem);
+  --type-h2: clamp(2.2rem, 4.4vw, 2.75rem);
+  --type-hero-title: clamp(4.5rem, 10vw, 7.5rem);
+  --type-display-h1: clamp(3.3rem, 6.6vw, 4.95rem);
+  --type-display-h2: clamp(2.75rem, 5.3vw, 3.3rem);
+  --type-h3: clamp(1.5rem, 3vw, 1.9rem);
+  --type-h4: clamp(1.25rem, 2.2vw, 1.375rem);
+  --type-body: clamp(1rem, 1.75vw, 1.1rem);
+  --type-secondary: clamp(0.875rem, 1.55vw, 0.95rem);
+  --type-label: clamp(0.8125rem, 1.4vw, 0.875rem);
+  --line-heading: 1.2;
+  --line-body: 1.55;
+  --line-label: 1.4;
+  --w: 1072px;
+  --line: #e6e2d4;
+  --line-strong: #cbc5ae;
+  --r: 16px;
+  --cream: #fcfaf4;
+  --green: #173d27;
+  --green-deep: #10291b;
+  --lime: #eff5a9;
+  --section-space: 88px;
+  --gutter: 24px; /* side padding shared by nav, hero, sections and footer */
+  --intro: 2.6s; /* time the opening veil holds the page */
+}
+@media (max-width: 560px) {
+  :root {
+    --section-space: 64px;
+    --gutter: 20px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #171717;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: var(--type-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-body);
+  overflow-x: clip;
+}
+main {
+  padding-top: 24px;
+}
+main:focus {
+  outline: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  font-weight: var(--weight-semibold);
+}
+h1 {
+  font-size: var(--type-h1);
+  line-height: var(--line-heading);
+}
+h2 {
+  font-size: var(--type-h2);
+  line-height: var(--line-heading);
+}
+h3 {
+  font-size: var(--type-h3);
+  line-height: var(--line-heading);
+}
+h4 {
+  font-size: var(--type-h4);
+  line-height: var(--line-heading);
+}
+p {
+  font-size: var(--type-body);
+  line-height: var(--line-body);
+  text-wrap: pretty;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+/* Shared primitives */
+.sec {
+  max-width: calc(var(--w) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: var(--section-space) var(--gutter) 0;
+}
+.title {
+  font-family: var(--font-script);
+  font-weight: var(--weight-regular);
+  font-size: var(--type-display-h2);
+  line-height: var(--line-heading);
+  margin: 0 0 16px;
+}
+.label {
+  margin-bottom: 12px;
+  font-size: var(--type-label);
+  letter-spacing: 0.12em;
+  line-height: var(--line-label);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Scroll reveal (class added by <Reveal> only when motion is allowed) */
+.reveal.rv {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+}
+.reveal.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-80% 100% -30% -5%);
+  }
+  to {
+    clip-path: inset(-80% -5% -30% -5%);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
